@@ -1,0 +1,529 @@
+.todo-shell {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.todo-app {
+  position: relative;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 32px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 32px;
+  background:
+    linear-gradient(180deg, rgba(16, 23, 44, 0.82), rgba(9, 13, 27, 0.92)),
+    rgba(10, 14, 28, 0.88);
+  box-shadow: 0 28px 90px rgba(3, 6, 18, 0.45);
+  backdrop-filter: blur(24px);
+}
+
+.todo-backdrop {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(10px);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.todo-backdrop-left {
+  top: -60px;
+  left: -80px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(88, 193, 255, 0.42), transparent 70%);
+}
+
+.todo-backdrop-right {
+  right: -120px;
+  bottom: 80px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(255, 153, 102, 0.3), transparent 70%);
+}
+
+.todo-hero,
+.todo-dashboard,
+.todo-main-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.todo-hero {
+  display: grid;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.todo-eyebrow,
+.panel-kicker,
+.highlight-label,
+.task-category,
+.task-status,
+.empty-badge {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.todo-eyebrow {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 1px solid rgba(140, 192, 255, 0.26);
+  border-radius: 999px;
+  background: rgba(120, 170, 255, 0.1);
+  color: #c8dcff;
+}
+
+.todo-hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  align-items: end;
+}
+
+.todo-date {
+  margin-bottom: 12px;
+  color: #ffcd9a;
+  font-weight: 600;
+}
+
+.todo-hero h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 0.96;
+  letter-spacing: -0.06em;
+  color: #f6f8ff;
+}
+
+.todo-subtitle {
+  max-width: 62ch;
+  margin-top: 18px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(223, 231, 255, 0.78);
+}
+
+.todo-highlight-card {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.todo-highlight-card strong,
+.stat-card strong,
+.progress-head strong {
+  display: block;
+  color: #f8faff;
+}
+
+.todo-highlight-card strong {
+  margin: 12px 0 10px;
+  font-size: 1.5rem;
+}
+
+.todo-highlight-card p,
+.stat-card p,
+.empty-state p,
+.todo-footer p {
+  color: rgba(223, 231, 255, 0.72);
+  line-height: 1.6;
+}
+
+.todo-dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(144, 191, 255, 0.36);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 40px rgba(6, 10, 24, 0.28);
+}
+
+.stat-card span,
+.progress-head span {
+  color: #a9bddf;
+}
+
+.stat-card strong {
+  margin: 14px 0 8px;
+  font-size: 2.2rem;
+}
+
+.stat-card-primary {
+  background: linear-gradient(135deg, rgba(88, 193, 255, 0.16), rgba(139, 111, 255, 0.1));
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.progress-head strong {
+  font-size: 1.6rem;
+}
+
+.progress-bar {
+  margin: 18px 0 14px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #66d7ff, #9f8cff 55%, #ffb36b);
+  transition: width 260ms ease;
+}
+
+.todo-main-panel {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 22px;
+}
+
+.todo-composer-panel,
+.todo-list-panel {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.todo-composer-panel {
+  padding: 24px;
+}
+
+.panel-heading h2,
+.todo-list-panel h2,
+.empty-state h3,
+.task-copy h3 {
+  margin: 0;
+  color: #f6f8ff;
+}
+
+.panel-heading h2 {
+  margin-top: 8px;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.panel-kicker,
+.highlight-label,
+.task-category,
+.task-status,
+.empty-badge {
+  color: #8fbbff;
+}
+
+.todo-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.input-group {
+  display: grid;
+  gap: 10px;
+}
+
+.input-group span {
+  color: #dce6ff;
+  font-size: 0.95rem;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  color: #f6f8ff;
+  background: rgba(8, 12, 26, 0.65);
+  outline: none;
+  box-sizing: border-box;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.input-group input::placeholder {
+  color: rgba(210, 220, 244, 0.42);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: rgba(114, 205, 255, 0.72);
+  box-shadow: 0 0 0 4px rgba(89, 194, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.create-button,
+.filter-chip,
+.task-delete,
+.clear-button,
+.task-toggle {
+  border: 0;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.create-button,
+.clear-button {
+  font: inherit;
+}
+
+.create-button {
+  margin-top: 4px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  color: #08101e;
+  background: linear-gradient(135deg, #73e0ff, #ffbd7c);
+  box-shadow: 0 20px 32px rgba(68, 189, 255, 0.18);
+}
+
+.create-button:hover,
+.filter-chip:hover,
+.task-delete:hover,
+.clear-button:hover,
+.task-toggle:hover {
+  transform: translateY(-2px);
+}
+
+.todo-list-panel {
+  padding: 24px;
+}
+
+.todo-list-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-chip {
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #d9e5ff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.filter-chip-active {
+  background: rgba(103, 214, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(116, 210, 255, 0.28);
+}
+
+.todo-list {
+  display: grid;
+  gap: 14px;
+}
+
+.task-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(151, 196, 255, 0.26);
+  box-shadow: 0 18px 38px rgba(5, 8, 20, 0.22);
+}
+
+.task-card-complete {
+  background: rgba(118, 224, 182, 0.08);
+}
+
+.task-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.task-toggle span {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(222, 231, 255, 0.68);
+  border-radius: 999px;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.task-toggle-complete span {
+  border-color: #77e1b3;
+  background: radial-gradient(circle at center, #77e1b3 0 45%, transparent 48%);
+  transform: scale(1.08);
+}
+
+.task-copy {
+  min-width: 0;
+}
+
+.task-topline {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.task-status {
+  color: #ffce98;
+}
+
+.task-copy h3 {
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+
+.task-card-complete .task-copy h3 {
+  color: rgba(246, 248, 255, 0.58);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.task-delete,
+.clear-button {
+  padding: 12px 16px;
+  border-radius: 14px;
+  color: #f1f5ff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.empty-state {
+  padding: 38px 24px;
+  border: 1px dashed rgba(144, 191, 255, 0.22);
+  border-radius: 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.empty-state h3 {
+  margin: 14px 0 10px;
+  font-size: 1.35rem;
+}
+
+@media (max-width: 1080px) {
+  .todo-main-panel,
+  .todo-hero-copy,
+  .todo-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-list-header,
+  .todo-footer {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 720px) {
+  .todo-shell {
+    padding: 16px;
+  }
+
+  .todo-app {
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .todo-hero {
+    gap: 20px;
+  }
+
+  .stat-card strong {
+    font-size: 1.8rem;
+  }
+
+  .task-card {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .task-toggle,
+  .task-delete {
+    width: fit-content;
+  }
+
+  .create-button,
+  .clear-button,
+  .task-delete {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .progress-bar span,
+  .input-group input,
+  .input-group select,
+  .create-button,
+  .filter-chip,
+  .task-card,
+  .task-delete,
+  .clear-button,
+  .task-toggle {
+    transition: none;
+  }
+}
